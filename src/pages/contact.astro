@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro'
+import HeroPage from '../components/HeroPage.astro'
+import QuoteForm from '../components/QuoteForm.astro'
+import FaqAccordion from '../components/FaqAccordion.astro'
+import { SITE, WINTER } from '../lib/site'
+
+const faqs = [
+  {
+    q: 'What services do you offer?',
+    a: 'Landscaping and lawn care, garden maintenance, yard cleanups, pressure washing, gutter cleaning, and window washing — including high-rise rope access — for homes, strata and commercial properties. Winter snow and ice is handled by our sister company, North Shore Snow.',
+  },
+  {
+    q: 'How fast will I hear back?',
+    a: 'We respond to every enquiry, usually within a business day. If it is urgent, call — a phone call is always the fastest way to reach us.',
+  },
+  {
+    q: 'What areas do you serve?',
+    a: 'North Vancouver is home base, and we serve the North Shore and Greater Vancouver — North Vancouver, West Vancouver and surrounding communities.',
+  },
+  {
+    q: 'How do I schedule a service?',
+    a: 'Once your quote is approved, we handle the scheduling and send you the day and time window before every visit. Rescheduling is as easy as replying to the notification.',
+  },
+]
+
+const contacts = [
+  {
+    label: 'Call us',
+    value: SITE.phone,
+    href: SITE.phoneHref,
+    note: SITE.hours,
+  },
+  {
+    label: 'Email us',
+    value: SITE.email,
+    href: `mailto:${SITE.email}`,
+    note: 'Quotes, scheduling and everything else',
+  },
+  {
+    label: 'Visit us',
+    value: `${SITE.address.street}, ${SITE.address.city}`,
+    href: 'https://maps.google.com/?q=342+Esplanade+E,+North+Vancouver,+BC',
+    note: `${SITE.address.region} ${SITE.address.postalCode}`,
+  },
+]
+---
+
+<Base
+  title="Contact Maintenance Masters | North Vancouver Property Care"
+  description="Get in touch for landscaping, pressure washing and window washing in North Vancouver. Call (604) 831-6454 or email Quotes@maintenancemasters.ca."
+>
+  <HeroPage
+    eyebrow="Contact"
+    heading="Talk to a human, not a phone tree"
+    lede="Quotes, scheduling, or a question about your property — call, email, or use the form and we'll get back to you."
+    trail={[{ name: 'Contact', path: '/contact' }]}
+    cta={false}
+  />
+
+  <section class="section bg-white">
+    <div class="container-site grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div class="space-y-5">
+        {contacts.map((c) => (
+          <a href={c.href} class="card card-hover block p-6">
+            <p class="eyebrow">{c.label}</p>
+            <p class="mt-1.5 font-display text-xl font-bold text-ink-950">{c.value}</p>
+            <p class="mt-1 text-sm text-body/80">{c.note}</p>
+          </a>
+        ))}
+        <div class="rounded-2xl border border-stone-200 bg-stone-50 p-6 text-[15px] leading-relaxed">
+          <p class="font-semibold text-ink-900">Looking for snow &amp; ice?</p>
+          <p class="mt-1.5">
+            Winter work runs under our dedicated company —
+            <a href={WINTER.url} class="font-semibold text-brand-600 hover:underline" rel="noopener">
+              {WINTER.name}</a>.
+          </p>
+        </div>
+      </div>
+      <QuoteForm />
+    </div>
+  </section>
+
+  <FaqAccordion faqs={faqs} />
+</Base>

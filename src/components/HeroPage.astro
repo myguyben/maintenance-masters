@@ -1,0 +1,40 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro'
+import { SITE } from '../lib/site'
+
+interface Props {
+  eyebrow?: string
+  heading: string
+  lede?: string
+  trail?: Array<{ name: string; path: string }>
+  cta?: boolean
+  /** Override the primary CTA (the winter page sends visitors elsewhere). */
+  ctaHref?: string
+  ctaLabel?: string
+}
+
+const {
+  eyebrow,
+  heading,
+  lede,
+  trail = [],
+  cta = true,
+  ctaHref = '/contact#quote',
+  ctaLabel = 'Get a Complimentary Quote',
+} = Astro.props
+---
+
+<section class="hero-dark pt-[104px] pb-14 md:pt-[128px] md:pb-20">
+  <div class="container-site">
+    {trail.length > 0 && <Breadcrumbs trail={trail} />}
+    {eyebrow && <p class="eyebrow mt-6 !text-leaf-300">{eyebrow}</p>}
+    <h1 class="h1 mt-3 max-w-3xl !text-white">{heading}</h1>
+    {lede && <p class="mt-5 max-w-2xl text-lg leading-relaxed text-body-dark">{lede}</p>}
+    {cta && (
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={ctaHref} class="btn-primary">{ctaLabel}</a>
+        <a href={SITE.phoneHref} class="btn-ghost-dark">Call {SITE.phone}</a>
+      </div>
+    )}
+  </div>
+</section>

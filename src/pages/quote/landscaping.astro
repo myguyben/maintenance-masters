@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro'
+import HeroPage from '../../components/HeroPage.astro'
+import QuoteForm from '../../components/QuoteForm.astro'
+import { SITE } from '../../lib/site'
+---
+
+<Base
+  title="Landscaping Quote | Maintenance Masters"
+  description="Request a complimentary landscaping or lawn care quote for your North Vancouver property — most quotes don't need a site visit."
+>
+  <HeroPage
+    eyebrow="Complimentary quote"
+    heading="Landscaping quote"
+    lede="Tell us about the lawn, beds and hedges and we'll price a schedule that keeps them tended."
+    trail={[
+      { name: 'Landscaping', path: '/service/landscaping' },
+      { name: 'Quote', path: '/quote/landscaping' },
+    ]}
+    cta={false}
+  />
+  <section class="section bg-stone-50">
+    <div class="container-site grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+      <QuoteForm service="Landscaping & Lawn Care" heading="Request a landscaping quote" />
+      <div class="lg:pt-2">
+        <h2 class="font-display text-xl font-bold">Prefer to talk it through?</h2>
+        <p class="mt-3 text-[15px] leading-relaxed">
+          Call <a href={SITE.phoneHref} class="font-semibold text-brand-600 hover:underline">{SITE.phone}</a> or
+          email <a href={`mailto:${SITE.email}`} class="font-semibold text-brand-600 hover:underline">{SITE.email}</a> —
+          a quick description of the property is usually all we need.
+        </p>
+        <p class="mt-4 text-[15px] leading-relaxed">
+          Maintenance contracts run on flat-rate automatic billing, and prepaying the
+          season saves 5%. One-time cleanups are welcome too.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,30 @@
+---
+/**
+ * Google Ads tag, carried over verbatim from the Webflow-era site so call
+ * tracking keeps working across the rebuild:
+ *
+ * - AW-11234930028 is the Maintenance Masters Google Ads account tag.
+ * - The second config swaps any on-page rendering of the business number for
+ *   a Google forwarding number when the visit came from an ad, attributing
+ *   the call (`phone_conversion_number` must match the number as displayed).
+ *
+ * The ids were already public in the shipped HTML for years, so they are
+ * hardcoded rather than routed through build-time env vars.
+ */
+const ADS_ID = 'AW-11234930028'
+const PHONE_CONVERSION_LABEL = 'NfRhCJvIprcYEOzane0p'
+---
+
+<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ADS_ID}`}></script>
+<script is:inline define:vars={{ ADS_ID, PHONE_CONVERSION_LABEL }}>
+  window.dataLayer = window.dataLayer || []
+  function gtag() {
+    window.dataLayer.push(arguments)
+  }
+  window.gtag = gtag
+  gtag('js', new Date())
+  gtag('config', ADS_ID)
+  gtag('config', `${ADS_ID}/${PHONE_CONVERSION_LABEL}`, {
+    phone_conversion_number: '(604) 831-6454',
+  })
+</script>

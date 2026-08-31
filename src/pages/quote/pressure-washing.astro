@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro'
+import HeroPage from '../../components/HeroPage.astro'
+import QuoteForm from '../../components/QuoteForm.astro'
+import { SITE } from '../../lib/site'
+---
+
+<Base
+  title="Pressure Washing Quote | Maintenance Masters"
+  description="Request a complimentary pressure washing quote for driveways, siding, patios or commercial surfaces in North Vancouver."
+>
+  <HeroPage
+    eyebrow="Complimentary quote"
+    heading="Pressure washing quote"
+    lede="Tell us which surfaces need attention — driveway, walkways, siding, patio — and roughly how big they are."
+    trail={[
+      { name: 'Pressure Washing', path: '/service/pressure-washing' },
+      { name: 'Quote', path: '/quote/pressure-washing' },
+    ]}
+    cta={false}
+  />
+  <section class="section bg-stone-50">
+    <div class="container-site grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+      <QuoteForm service="Pressure Washing" heading="Request a pressure washing quote" />
+      <div class="lg:pt-2">
+        <h2 class="font-display text-xl font-bold">Prefer to talk it through?</h2>
+        <p class="mt-3 text-[15px] leading-relaxed">
+          Call <a href={SITE.phoneHref} class="font-semibold text-brand-600 hover:underline">{SITE.phone}</a> or
+          email <a href={`mailto:${SITE.email}`} class="font-semibold text-brand-600 hover:underline">{SITE.email}</a>.
+          A few phone photos of the surfaces help us quote accurately without a visit.
+        </p>
+        <p class="mt-4 text-[15px] leading-relaxed">
+          Pressure washing pairs well with window washing and gutter cleaning in a
+          single visit — mention it and we'll quote the combination.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

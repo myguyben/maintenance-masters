@@ -1,0 +1,133 @@
+---
+import { Image } from 'astro:assets'
+import Base from '../../layouts/Base.astro'
+import HeroPage from '../../components/HeroPage.astro'
+import FaqAccordion from '../../components/FaqAccordion.astro'
+import CtaBand from '../../components/CtaBand.astro'
+import ServiceSchema from '../../components/schema/ServiceSchema.astro'
+import towerPhoto from '../../assets/photos/window-card.jpg'
+import ropePhoto from '../../assets/photos/window-rope.jpg'
+import storefrontPhoto from '../../assets/photos/window-storefront.jpg'
+
+const offerings = [
+  {
+    title: 'High-rise & rope access',
+    body: 'Certified rope-access technicians clean towers, mid-rises and hard-to-reach glass that lift trucks cannot touch — the drone photos on this page are our own crews on North Shore buildings.',
+  },
+  {
+    title: 'Low-rise & residential',
+    body: 'Houses, townhomes and walk-ups cleaned inside and out with pure-water poles and traditional squeegee work — frames and sills wiped, screens handled.',
+  },
+  {
+    title: 'Storefronts & commercial',
+    body: 'Street-level glass on a recurring schedule that keeps your storefront looking open for business — early-morning visits before your doors do.',
+  },
+  {
+    title: 'Skylights & specialty glass',
+    body: 'Skylights, glass railings, solariums and awnings — the awkward glass most window cleaners quote around, we quote for.',
+  },
+]
+
+const faqs = [
+  {
+    q: 'Can you really do high-rise buildings?',
+    a: 'Yes — high-rise rope-access work is a core service, not an add-on. Our technicians are trained and insured for suspended access, and we photograph completed elevations so building managers can verify the work.',
+  },
+  {
+    q: 'How often should windows be cleaned?',
+    a: 'Most commercial buildings and strata schedule twice a year; storefronts often go monthly. For homes, an annual or twice-annual clean keeps coastal grime and hard-water spotting from etching the glass.',
+  },
+  {
+    q: 'Do you clean interior glass too?',
+    a: 'Yes, where access allows — interior sides, mirrors and glass partitions can be included in the same visit. Tell us what you want covered when you request the quote.',
+  },
+  {
+    q: 'What about rain?',
+    a: 'Light rain does not undo a professional clean — spotting comes from dissolved minerals and dirt, which pure-water cleaning removes. If weather genuinely threatens the result, we reschedule and you get notified.',
+  },
+]
+---
+
+<Base
+  title="Window Washing in North Vancouver — High-Rise & Residential | Maintenance Masters"
+  description="Streak-free window washing from storefronts to high-rise rope access across North Vancouver and the North Shore. Fully insured crews. Call (604) 831-6454."
+>
+  <HeroPage
+    eyebrow="Window washing"
+    heading="Streak-free, from storefront to 30th floor"
+    lede="Rope-access high-rise work, pure-water residential cleans and scheduled storefront service — fully insured crews and photo-verified results."
+    trail={[{ name: 'Window Washing', path: '/service/window-washing' }]}
+  />
+
+  <section class="section bg-white">
+    <div class="container-site grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow">Rope access, in-house</p>
+        <h2 class="h2 mt-2">The buildings other companies turn down</h2>
+        <p class="mt-4 leading-relaxed">
+          Most window cleaners stop where the ladder does. Our rope-access technicians
+          work suspended from the roof — towers, curtain walls, atriums and skylights —
+          with the training, rigging and insurance that kind of work demands.
+        </p>
+        <p class="mt-4 leading-relaxed">
+          For everything closer to the ground, pure-water pole systems and classic
+          squeegee work leave glass genuinely streak-free — frames, sills and screens
+          included, not extra.
+        </p>
+        <div class="mt-8">
+          <a href="/quote/window-washing" class="btn-primary">Get a Window Washing Quote</a>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <Image
+          src={towerPhoto}
+          alt="Rope-access technician cleaning a curved glass tower"
+          width={640}
+          class="rounded-2xl object-cover shadow-card"
+          loading="eager"
+        />
+        <Image
+          src={ropePhoto}
+          alt="Aerial view of a rope-access window washing crew on a residential tower"
+          width={640}
+          class="rounded-2xl object-cover shadow-card"
+          loading="eager"
+        />
+        <Image
+          src={storefrontPhoto}
+          alt="Technician cleaning storefront glass with a pole"
+          width={960}
+          class="col-span-2 aspect-[2/1] rounded-2xl object-cover shadow-card"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-stone-50">
+    <div class="container-site">
+      <div class="max-w-2xl">
+        <p class="eyebrow">What we clean</p>
+        <h2 class="h2 mt-2">Window washing services</h2>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        {offerings.map((item) => (
+          <div class="card p-8">
+            <h3 class="font-display text-xl font-bold">{item.title}</h3>
+            <p class="mt-3 text-[15px] leading-relaxed">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FaqAccordion faqs={faqs} />
+  <CtaBand
+    heading="Let the light back in"
+    body="From a single storefront to a full tower elevation — tell us about the glass and we'll quote it."
+  />
+  <ServiceSchema
+    name="Window Washing"
+    description="High-rise rope-access, low-rise, residential and storefront window washing for properties across North Vancouver and the North Shore."
+  />
+</Base>

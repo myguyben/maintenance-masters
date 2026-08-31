@@ -1,0 +1,150 @@
+---
+import { Image } from 'astro:assets'
+import Base from '../../layouts/Base.astro'
+import HeroPage from '../../components/HeroPage.astro'
+import FaqAccordion from '../../components/FaqAccordion.astro'
+import CtaBand from '../../components/CtaBand.astro'
+import ServiceSchema from '../../components/schema/ServiceSchema.astro'
+import patioPhoto from '../../assets/photos/pressure-hero.jpg'
+import surfacePhoto from '../../assets/photos/pressure-card.jpg'
+import sidingPhoto from '../../assets/photos/pressure-siding.jpg'
+
+const surfaces = [
+  {
+    title: 'Driveways & walkways',
+    body: 'Rotary surface cleaners strip grime, moss and tire marks into an even, streak-free finish — no wand stripes.',
+  },
+  {
+    title: 'Siding & building exteriors',
+    body: 'Low-pressure soft washing lifts algae and organic staining from siding, stucco and brick without forcing water where it should not go.',
+  },
+  {
+    title: 'Patios, decks & stairs',
+    body: 'Wood, composite, pavers and aggregate cleaned with the pressure each surface can actually take — clean, not chewed up.',
+  },
+  {
+    title: 'Strata & commercial pads',
+    body: 'Parkade entries, garbage areas, storefront aprons and common walkways — scheduled around your tenants, documented with photos.',
+  },
+]
+
+const faqs = [
+  {
+    q: 'Will pressure washing damage my surfaces?',
+    a: 'Not the way we do it. Pressure is matched to the surface: rotary surface cleaners for concrete, low-pressure soft washing for siding and roofs adjacent areas, and gentler settings for wood and pavers. The goal is clean, never stripped.',
+  },
+  {
+    q: 'How often should concrete be washed on the North Shore?',
+    a: 'Most properties benefit from an annual wash — the coastal climate grows moss and algae fast, and letting it build up makes surfaces slippery and shortens their life. High-shade areas sometimes warrant twice a year.',
+  },
+  {
+    q: 'Do I need to be home?',
+    a: 'No. As long as we can reach the areas being cleaned and an outdoor tap, you can go about your day — before-and-after photos land in your inbox when we are done.',
+  },
+  {
+    q: 'Can you combine this with other services?',
+    a: 'Yes, and most clients do — pressure washing pairs naturally with window washing and gutter cleaning in a single visit, one crew, one bill.',
+  },
+]
+---
+
+<Base
+  title="Pressure Washing in North Vancouver | Maintenance Masters"
+  description="Driveways, siding, patios and commercial pads pressure washed to an even, like-new finish across North Vancouver and the North Shore. Call (604) 831-6454."
+>
+  <HeroPage
+    eyebrow="Pressure washing"
+    heading="Ten years of grime, gone in an afternoon"
+    lede="Surface cleaners and soft washing matched to each surface — driveways, siding, patios and strata common areas restored to an even, like-new finish."
+    trail={[{ name: 'Pressure Washing', path: '/service/pressure-washing' }]}
+  />
+
+  <section class="section bg-white">
+    <div class="container-site grid items-center gap-12 lg:grid-cols-2">
+      <div class="grid gap-4">
+        <Image
+          src={sidingPhoto}
+          alt="Siding half-washed, showing the clean side against years of grime"
+          width={960}
+          class="rounded-2xl object-cover shadow-card"
+          loading="eager"
+        />
+        <Image
+          src={surfacePhoto}
+          alt="Rotary surface cleaner washing a concrete pad"
+          width={960}
+          class="aspect-[2/1] rounded-2xl object-cover shadow-card"
+          loading="lazy"
+        />
+      </div>
+      <div>
+        <p class="eyebrow">The difference shows</p>
+        <h2 class="h2 mt-2">Clean you can see from the street</h2>
+        <p class="mt-4 leading-relaxed">
+          The North Shore's shade and rain grow moss and algae faster than almost
+          anywhere — and it does not just look tired, it makes walkways slippery and
+          eats into the surface itself. A proper wash removes the growth, restores the
+          original colour, and buys the surface years.
+        </p>
+        <p class="mt-4 leading-relaxed">
+          We run professional rotary surface cleaners rather than fanning a wand back
+          and forth, which is why our concrete comes out evenly clean instead of
+          striped. Delicate surfaces get soft washing at low pressure with the right
+          detergents.
+        </p>
+        <div class="mt-8">
+          <a href="/quote/pressure-washing" class="btn-primary">Get a Pressure Washing Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-stone-50">
+    <div class="container-site">
+      <div class="max-w-2xl">
+        <p class="eyebrow">What we wash</p>
+        <h2 class="h2 mt-2">Every hard surface on the property</h2>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        {surfaces.map((item) => (
+          <div class="card p-8">
+            <h3 class="font-display text-xl font-bold">{item.title}</h3>
+            <p class="mt-3 text-[15px] leading-relaxed">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container-site grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow">Homes, strata & commercial</p>
+        <h2 class="h2 mt-2">Scheduled around real life</h2>
+        <p class="mt-4 leading-relaxed">
+          For homes, that means a visit you get notified about in advance and photos
+          when it is done. For strata and commercial properties, it means working
+          around tenants and business hours, clear per-area scoping, and documentation
+          your council or manager can file.
+        </p>
+      </div>
+      <Image
+        src={patioPhoto}
+        alt="Freshly washed patio beside flowering garden beds"
+        width={960}
+        class="rounded-2xl object-cover shadow-card"
+        loading="lazy"
+      />
+    </div>
+  </section>
+
+  <FaqAccordion faqs={faqs} />
+  <CtaBand
+    heading="See what's under the grime"
+    body="Tell us which surfaces need attention and we'll put together a complimentary pressure washing quote."
+  />
+  <ServiceSchema
+    name="Pressure Washing"
+    description="Driveway, walkway, siding, patio and commercial surface pressure washing with rotary surface cleaners and soft washing across North Vancouver and the North Shore."
+  />
+</Base>

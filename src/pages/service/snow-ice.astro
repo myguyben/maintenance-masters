@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets'
+import Base from '../../layouts/Base.astro'
+import HeroPage from '../../components/HeroPage.astro'
+import { WINTER, SITE } from '../../lib/site'
+import plowPhoto from '../../assets/photos/winter-plow.jpg'
+
+/**
+ * Winter hand-off page. Snow & ice used to be a Maintenance Masters service
+ * (this URL has years of history), but the winter operation now runs as its
+ * own dedicated company — North Shore Snow. The page stays live to catch
+ * that traffic and route it to the right place.
+ */
+---
+
+<Base
+  title="Snow & Ice Services | Handled by North Shore Snow"
+  description="Winter snow clearing and de-icing for the North Shore is handled by our dedicated winter company, North Shore Snow — 24/7 storm monitoring, plowing, salting and de-icing."
+>
+  <HeroPage
+    eyebrow="Snow & ice"
+    heading="Winter has its own company"
+    lede="Snow clearing and de-icing take dedicated trucks, salt logistics and 24/7 storm monitoring — so that work runs under our winter operation, North Shore Snow."
+    trail={[{ name: 'Snow & Ice', path: '/service/snow-ice' }]}
+    ctaHref={WINTER.quoteUrl}
+    ctaLabel="Get a Winter Quote at North Shore Snow"
+  />
+
+  <section class="section bg-white">
+    <div class="container-site grid items-center gap-12 lg:grid-cols-2">
+      <Image
+        src={plowPhoto}
+        alt="North Shore Snow plow truck clearing a snowy residential street"
+        width={960}
+        class="rounded-2xl object-cover shadow-card"
+        loading="eager"
+      />
+      <div>
+        <p class="eyebrow">Same family, winter specialists</p>
+        <h2 class="h2 mt-2">Why the winter work moved</h2>
+        <p class="mt-4 leading-relaxed">
+          Doing snow properly means plow trucks, salt supply chains, weather-triggered
+          dispatch and crews on call around the clock from October to April. Rather
+          than run that as a sideline, we built a company that does nothing else:
+          <strong>{WINTER.name}</strong>.
+        </p>
+        <ul class="mt-6 space-y-3 text-[15px]">
+          <li class="flex gap-3">
+            <svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd" />
+            </svg>
+            Automatic dispatch on snowfall triggers — no call-outs needed
+          </li>
+          <li class="flex gap-3">
+            <svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd" />
+            </svg>
+            Plowing, shoveling, salting and proactive de-icing
+          </li>
+          <li class="flex gap-3">
+            <svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd" />
+            </svg>
+            GPS-logged, photo-verified visits for commercial and strata sites
+          </li>
+        </ul>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={WINTER.url} class="btn-primary" rel="noopener">Visit northshoresnow.com</a>
+          <a href={SITE.phoneHref} class="btn-ghost-light">Call {SITE.phone}</a>
+        </div>
+        <p class="mt-6 text-sm text-body/70">
+          Already a Maintenance Masters client? Mention it when you reach out — it's
+          the same family behind both companies.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

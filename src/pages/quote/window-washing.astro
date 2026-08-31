@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro'
+import HeroPage from '../../components/HeroPage.astro'
+import QuoteForm from '../../components/QuoteForm.astro'
+import { SITE } from '../../lib/site'
+---
+
+<Base
+  title="Window Washing Quote | Maintenance Masters"
+  description="Request a complimentary window washing quote — residential, storefront or high-rise rope access in North Vancouver."
+>
+  <HeroPage
+    eyebrow="Complimentary quote"
+    heading="Window washing quote"
+    lede="From a single storefront to a full tower elevation — tell us about the building and the glass."
+    trail={[
+      { name: 'Window Washing', path: '/service/window-washing' },
+      { name: 'Quote', path: '/quote/window-washing' },
+    ]}
+    cta={false}
+  />
+  <section class="section bg-stone-50">
+    <div class="container-site grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+      <QuoteForm service="Window Washing" heading="Request a window washing quote" />
+      <div class="lg:pt-2">
+        <h2 class="font-display text-xl font-bold">Prefer to talk it through?</h2>
+        <p class="mt-3 text-[15px] leading-relaxed">
+          Call <a href={SITE.phoneHref} class="font-semibold text-brand-600 hover:underline">{SITE.phone}</a> or
+          email <a href={`mailto:${SITE.email}`} class="font-semibold text-brand-600 hover:underline">{SITE.email}</a>.
+          For strata and high-rise work, the building address and number of floors is
+          enough for us to prepare an accurate quote.
+        </p>
+        <p class="mt-4 text-[15px] leading-relaxed">
+          High-rise and rope-access jobs are quoted with proof of insurance included —
+          building managers can request certificates up front.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

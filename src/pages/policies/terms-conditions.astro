@@ -1,0 +1,117 @@
+---
+import Base from '../../layouts/Base.astro'
+import HeroPage from '../../components/HeroPage.astro'
+import { SITE } from '../../lib/site'
+---
+
+<Base
+  title="Terms & Conditions | Maintenance Masters"
+  description="The terms and conditions that govern Maintenance Masters property maintenance services."
+>
+  <HeroPage
+    eyebrow="Legal"
+    heading="Terms & Conditions"
+    lede="The terms that govern our property maintenance services."
+    trail={[{ name: 'Terms & Conditions', path: '/policies/terms-conditions' }]}
+    cta={false}
+  />
+
+  <section class="section">
+    <div class="container-site max-w-4xl prose-site">
+      <p class="mb-10 text-sm text-body/60">Last updated: August 2026</p>
+
+      <h2>1. Acceptance of Terms</h2>
+      <p>
+        By using Maintenance Masters' services, you agree to be bound by these terms and
+        conditions. Please read them carefully. If you do not agree with any part of
+        these terms, you may not use our services.
+      </p>
+
+      <h2>2. Scope of Services</h2>
+      <p>
+        Maintenance Masters provides property maintenance services including landscaping,
+        lawn and garden care, pressure washing, gutter cleaning, window washing, and
+        related services. The specific services provided will be outlined in your service
+        agreement, which will specify the frequency, extent, and any limitations of our
+        services. Winter snow and ice services are provided by North Shore Snow under its
+        own agreements.
+      </p>
+
+      <h2>3. Payment Terms</h2>
+      <p>
+        Payment terms are specified in your individual service agreement. Payment is
+        typically due upon receipt of invoice unless otherwise agreed upon in writing.
+        Maintenance Masters reserves the right to suspend services if payments are not
+        received in a timely manner.
+      </p>
+
+      <h2>4. Service Limitations</h2>
+      <p>
+        While Maintenance Masters strives to provide high-quality services, severe
+        weather conditions may impact our ability to provide timely service. In such
+        cases, delays are possible, and we will communicate any schedule adjustments as
+        soon as possible.
+      </p>
+
+      <h2>5. Liability</h2>
+      <p>
+        Maintenance Masters is not liable for any damages resulting from acts of nature,
+        including but not limited to severe storms or extreme weather conditions.
+        Customers are responsible for ensuring their property is adequately prepared for
+        our services. Maintenance Masters shall not be responsible for damage to items
+        left in work areas.
+      </p>
+
+      <h2>6. Property Access</h2>
+      <p>
+        Customers must ensure access to the property to allow Maintenance Masters to
+        perform the agreed services. If access is obstructed, Maintenance Masters
+        reserves the right to reschedule the service, and additional fees may apply.
+      </p>
+
+      <h2>7. Service Cancellation</h2>
+      <p>
+        Customers may cancel their service with Maintenance Masters by providing written
+        notice at least 14 days in advance. Failure to provide adequate notice may result
+        in additional charges.
+      </p>
+
+      <h2>8. Changes to Services</h2>
+      <p>
+        If you wish to make changes to the scope of services, please contact us. Changes
+        may require an updated agreement, and additional fees may apply.
+      </p>
+
+      <h2>9. Indemnification</h2>
+      <p>
+        You agree to indemnify and hold harmless Maintenance Masters and its employees,
+        agents, and contractors from any claims, damages, or liabilities arising from
+        your use of our services, except in cases of gross negligence or willful
+        misconduct by Maintenance Masters.
+      </p>
+
+      <h2>10. Governing Law</h2>
+      <p>
+        These terms and conditions are governed by the laws of British Columbia, Canada.
+        Any disputes arising from these terms will be resolved in the jurisdiction of
+        British Columbia.
+      </p>
+
+      <h2>11. Modifications</h2>
+      <p>
+        Maintenance Masters reserves the right to modify these terms and conditions at
+        any time. You will be notified of significant changes, and continued use of our
+        services constitutes acceptance of the updated terms.
+      </p>
+
+      <h2>12. Contact Information</h2>
+      <p>For questions or concerns regarding these terms and conditions, please contact us at:</p>
+      <p>
+        Maintenance Masters<br />
+        {SITE.address.street}, {SITE.address.city}, {SITE.address.region}, Canada<br />
+        Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+        Phone: <a href={SITE.phoneHref}>{SITE.phone}</a>
+      </p>
+    </div>
+  </section>
+</Base>

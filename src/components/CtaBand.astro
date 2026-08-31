@@ -1,0 +1,26 @@
+---
+import { SITE } from '../lib/site'
+
+interface Props {
+  heading?: string
+  body?: string
+}
+
+const {
+  heading = 'Ready to hand off your property care?',
+  body = 'Tell us about your property and we will put together a complimentary quote — no site visit required for most jobs.',
+} = Astro.props
+---
+
+<section class="hero-dark py-16 md:py-20">
+  <div class="container-site flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+    <div class="max-w-2xl">
+      <h2 class="h2 !text-white">{heading}</h2>
+      <p class="mt-3 text-lg text-body-dark">{body}</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href="/contact#quote" class="btn-primary">Get a Complimentary Quote</a>
+      <a href={SITE.phoneHref} class="btn-ghost-dark">Call {SITE.phone}</a>
+    </div>
+  </div>
+</section>

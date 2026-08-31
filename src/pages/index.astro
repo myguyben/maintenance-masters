@@ -1,0 +1,275 @@
+---
+import { Image, getImage } from 'astro:assets'
+import Base from '../layouts/Base.astro'
+import QuoteForm from '../components/QuoteForm.astro'
+import Testimonials from '../components/Testimonials.astro'
+import FaqAccordion from '../components/FaqAccordion.astro'
+import CtaBand from '../components/CtaBand.astro'
+import LocalBusinessSchema from '../components/schema/LocalBusinessSchema.astro'
+import { SITE, WINTER } from '../lib/site'
+import heroPhoto from '../assets/photos/hero-home.jpg'
+import landscapingPhoto from '../assets/photos/landscaping-garden.jpg'
+import pressurePhoto from '../assets/photos/pressure-card.jpg'
+import windowPhoto from '../assets/photos/window-card.jpg'
+import plowPhoto from '../assets/photos/winter-plow.jpg'
+
+const heroBg = await getImage({ src: heroPhoto, format: 'webp', width: 1600, quality: 70 })
+
+const services = [
+  {
+    href: '/service/landscaping',
+    title: 'Landscaping & Lawn Care',
+    body: 'Weekly mowing, garden maintenance, hedge trimming and yard cleanups on a schedule you never have to think about — your weekends stay yours.',
+    photo: landscapingPhoto,
+    alt: 'Landscaped garden beds and lawn maintained by Maintenance Masters',
+  },
+  {
+    href: '/service/pressure-washing',
+    title: 'Pressure Washing',
+    body: 'Driveways, walkways, siding and patios stripped of grime, moss and algae with surface cleaners that leave an even, like-new finish.',
+    photo: pressurePhoto,
+    alt: 'Surface cleaner pressure washing a concrete pad',
+  },
+  {
+    href: '/service/window-washing',
+    title: 'Window Washing',
+    body: 'Streak-free glass from storefronts to high-rise towers — our rope-access crews handle buildings other companies turn down.',
+    photo: windowPhoto,
+    alt: 'Rope-access technician washing windows on a high-rise glass tower',
+  },
+]
+
+const whyUs = [
+  {
+    title: 'Billing you never chase',
+    body: 'Flat-rate automatic payments on maintenance contracts, or a card on file billed after one-time work. Prepay and save 5%. No invoices piling up on the counter.',
+  },
+  {
+    title: 'Before & after photos',
+    body: 'Every job is photographed before we start and after we finish, so you can see exactly what was done — even when you were not home.',
+  },
+  {
+    title: 'One crew, whole property',
+    body: 'Lawn, gardens, gutters, glass and concrete handled by one company you already trust — no juggling three contractors for one property.',
+  },
+  {
+    title: 'You always know we are coming',
+    body: 'A notification lands before every visit with the day and time window, and rescheduling is a reply — not a phone tag marathon.',
+  },
+]
+
+const steps = [
+  {
+    title: 'Request a quote',
+    body: 'Tell us about the property by form, email or phone. Most quotes do not need a site visit.',
+  },
+  {
+    title: 'Approve it',
+    body: 'Review the quote, ask us anything, and give the go-ahead when it looks right.',
+  },
+  {
+    title: 'We handle the rest',
+    body: 'Scheduling, reminders and flexible rebooking are on us — you will always know when to expect the crew.',
+  },
+  {
+    title: 'Kick back',
+    body: 'The work gets done, the photos land in your inbox, and the billing runs itself.',
+  },
+]
+
+const homeFaqs = [
+  {
+    q: 'What services do you offer?',
+    a: 'Landscaping and lawn care, garden maintenance, yard cleanups, pressure washing, gutter cleaning, and window washing for low-rise and high-rise buildings. We serve homes, strata and commercial properties. Winter snow and ice work is handled by our sister company, North Shore Snow.',
+  },
+  {
+    q: 'Which areas do you serve?',
+    a: 'North Vancouver is home base, and we work across the North Shore and Greater Vancouver — North Vancouver, West Vancouver, and surrounding communities.',
+  },
+  {
+    q: 'How do I get a quote?',
+    a: 'Fill in the quote form, email Quotes@maintenancemasters.ca, or call (604) 831-6454. For most properties we can quote from the details you give us without a site visit.',
+  },
+  {
+    q: 'How does billing work?',
+    a: 'Maintenance contracts run on flat-rate automatic payments — no monthly invoices or cheques — and prepaying earns a 5% discount. One-time services can be prepaid or billed automatically to a card on file after the work is done.',
+  },
+  {
+    q: 'Are you insured?',
+    a: 'Yes — fully insured, including for rope-access high-rise window work. Proof of insurance is available with your quote on request.',
+  },
+]
+---
+
+<Base
+  title="Maintenance Masters | Landscaping, Pressure & Window Washing North Vancouver"
+  description="Landscaping, lawn care, pressure washing and window washing for homes, strata and commercial properties in North Vancouver and across the North Shore. Call (604) 831-6454."
+  overHero
+>
+  <link slot="head" rel="preload" as="image" href={heroBg.src} fetchpriority="high" />
+
+  <!-- HERO -->
+  <section
+    class="hero-dark relative overflow-hidden"
+    style={`background-image: linear-gradient(180deg, rgb(12 25 18 / 0.68), rgb(12 25 18 / 0.9)), radial-gradient(600px at 80% 0%, rgb(127 214 164 / 0.14), transparent), url(${heroBg.src}); background-size: cover; background-position: center;`}
+  >
+    <div class="container-site grid items-center gap-12 pt-[128px] pb-16 md:pb-24 lg:grid-cols-[1.2fr_0.8fr] lg:pt-[152px]">
+      <div>
+        <p class="eyebrow !text-leaf-300">Property care · North Vancouver &amp; the North Shore</p>
+        <h1 class="h1 mt-4 !text-white">
+          Your property, kept <span class="text-gradient-leaf">immaculate.</span>
+          Without lifting a finger.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-body-dark">
+          Lawns mowed, gardens tended, concrete washed and windows gleaming — one local
+          crew, automatic billing, and before-and-after photos after every visit.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/contact#quote" class="btn-primary">Get a Complimentary Quote</a>
+          <a href="/service/landscaping" class="btn-ghost-dark">Explore Services</a>
+        </div>
+        <ul class="mt-12 grid max-w-xl grid-cols-1 gap-4 border-t border-white/10 pt-8 text-[15px] text-white sm:grid-cols-3">
+          <li class="flex items-center gap-2">
+            <svg class="h-5 w-5 shrink-0 text-amber-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L10 1.5z" />
+            </svg>
+            5.0 on Google
+          </li>
+          <li class="flex items-center gap-2">
+            <svg class="h-5 w-5 shrink-0 text-leaf-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10 1.9l6.7 2.9v4.3c0 4.2-2.9 8-6.7 9-3.8-1-6.7-4.8-6.7-9V4.8L10 1.9zm3.1 5.9a.75.75 0 00-1.2-.9l-2.7 3.6-1.2-1.2a.75.75 0 10-1 1l1.8 1.9c.3.3.8.3 1.1-.1l3.2-4.3z" clip-rule="evenodd" />
+            </svg>
+            Fully insured
+          </li>
+          <li class="flex items-center gap-2">
+            <svg class="h-5 w-5 shrink-0 text-leaf-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M1 5.25A2.25 2.25 0 013.25 3h13.5A2.25 2.25 0 0119 5.25v9.5A2.25 2.25 0 0116.75 17H3.25A2.25 2.25 0 011 14.75v-9.5zm3.5 1a1.25 1.25 0 100 2.5 1.25 1.25 0 000-2.5zM17 14l-3.6-4.5a.75.75 0 00-1.17 0L9.5 13l-1.7-2.1a.75.75 0 00-1.16 0L3.5 14.75h13.25L17 14z" clip-rule="evenodd" />
+            </svg>
+            Photo-verified work
+          </li>
+        </ul>
+      </div>
+      <div class="lg:w-full lg:max-w-md lg:justify-self-end">
+        <QuoteForm />
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section bg-white">
+    <div class="container-site">
+      <div class="max-w-2xl">
+        <p class="eyebrow">What we do</p>
+        <h2 class="h2 mt-2">Everything outside the front door, handled</h2>
+        <p class="mt-4 text-lg">
+          One contractor for the green, the grey and the glass — from spring cleanup to
+          the last leaf of fall.
+        </p>
+      </div>
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        {services.map((service) => (
+          <a href={service.href} class="card card-hover group overflow-hidden">
+            <div class="aspect-[3/2] overflow-hidden">
+              <Image
+                src={service.photo}
+                alt={service.alt}
+                width={640}
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-7">
+              <h3 class="font-display text-xl font-bold group-hover:text-brand-600">
+                {service.title}
+              </h3>
+              <p class="mt-3 text-[15px] leading-relaxed">{service.body}</p>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600">
+                Learn more
+                <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8h10M9 4l4 4-4 4" />
+                </svg>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section bg-stone-50">
+    <div class="container-site">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Why Maintenance Masters</p>
+        <h2 class="h2 mt-2">Run like a service company, not a side hustle</h2>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {whyUs.map((item, i) => (
+          <div class="card p-7">
+            <span class="font-display text-sm font-bold text-brand-600">0{i + 1}</span>
+            <h3 class="mt-2 font-display text-lg font-bold">{item.title}</h3>
+            <p class="mt-2.5 text-[15px] leading-relaxed">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section bg-white">
+    <div class="container-site">
+      <div class="max-w-2xl">
+        <p class="eyebrow">How it works</p>
+        <h2 class="h2 mt-2">From first call to hands-free care</h2>
+      </div>
+      <ol class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {steps.map((step, i) => (
+          <li class="relative rounded-2xl border border-stone-200 bg-stone-50 p-7">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 font-display text-lg font-bold text-white">
+              {i + 1}
+            </span>
+            <h3 class="mt-4 font-display text-lg font-bold">{step.title}</h3>
+            <p class="mt-2 text-[15px] leading-relaxed">{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Testimonials />
+
+  <!-- WINTER HANDOFF -->
+  <section class="section bg-white">
+    <div class="container-site">
+      <div class="card card-hover grid items-center gap-0 overflow-hidden lg:grid-cols-[0.9fr_1.1fr]">
+        <div class="h-full min-h-[240px]">
+          <Image
+            src={plowPhoto}
+            alt="North Shore Snow plow truck clearing a snowy street"
+            width={900}
+            class="h-full w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div class="p-8 md:p-12">
+          <p class="eyebrow">When the snow flies</p>
+          <h2 class="h2 mt-2">Winter is a whole other company</h2>
+          <p class="mt-4 text-[15px] leading-relaxed md:text-base">
+            Snow clearing and de-icing take dedicated trucks, salt logistics and 24/7 storm
+            monitoring — so we built a company just for that. {WINTER.name} keeps
+            North Shore driveways, parking lots and sidewalks safe from the first flurry
+            in October to the last refreeze in April.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href={WINTER.url} class="btn-primary" rel="noopener">Visit {WINTER.name}</a>
+            <a href="/service/snow-ice" class="btn-ghost-light">How winter works</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqAccordion faqs={homeFaqs} />
+  <CtaBand />
+  <LocalBusinessSchema />
+</Base>

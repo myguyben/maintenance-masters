@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets'
+import Base from '../../layouts/Base.astro'
+import HeroPage from '../../components/HeroPage.astro'
+import FaqAccordion from '../../components/FaqAccordion.astro'
+import CtaBand from '../../components/CtaBand.astro'
+import ServiceSchema from '../../components/schema/ServiceSchema.astro'
+import gardenPhoto from '../../assets/photos/landscaping-hero.jpg'
+import hedgePhoto from '../../assets/photos/landscaping-card.jpg'
+import detailPhoto from '../../assets/photos/landscaping-detail.jpg'
+
+const offerings = [
+  {
+    title: 'Lawn mowing contracts',
+    body: 'Weekly or bi-weekly mowing at the right cutting height for coastal grass — edged, trimmed and cleaned up, so the lawn gets healthier as it gets tidier.',
+  },
+  {
+    title: 'Garden maintenance',
+    body: 'Weeding, pruning, deadheading and seasonal planting on a regular schedule that keeps beds looking deliberate instead of merely alive.',
+  },
+  {
+    title: 'Hedge & shrub trimming',
+    body: 'Clean lines on cedars, laurels and boxwood — with the clippings tarped, hauled and gone the same day.',
+  },
+  {
+    title: 'Yard cleanups',
+    body: 'Flat-price half-day or full-day cleanups: overgrowth knocked back, beds re-cut, leaves and debris hauled away. The fastest way to reset a yard that got away from you.',
+  },
+]
+
+const faqs = [
+  {
+    q: 'Do I have to commit to a contract?',
+    a: 'No. One-time cleanups and single visits are welcome. That said, most clients move to a maintenance contract once they see the difference a regular schedule makes — and contracts get flat-rate automatic billing with a 5% prepayment discount.',
+  },
+  {
+    q: 'How does billing work on a maintenance contract?',
+    a: 'Flat-rate automatic payments — no monthly invoices or cheques to remember. Prepay the season and save 5%. One-time services can be prepaid or billed to a card on file after the work is done.',
+  },
+  {
+    q: 'Will I know when the crew is coming?',
+    a: 'Yes — a notification lands before every visit confirming the day and time window, and rescheduling is as easy as replying.',
+  },
+  {
+    q: 'What happens to the clippings and debris?',
+    a: 'We haul away everything we generate — grass, trimmings, leaves and cleanup debris — as part of the service.',
+  },
+]
+---
+
+<Base
+  title="Landscaping & Lawn Care in North Vancouver | Maintenance Masters"
+  description="Lawn mowing contracts, garden maintenance, hedge trimming and yard cleanups across North Vancouver and the North Shore. Flat-rate automatic billing. Call (604) 831-6454."
+>
+  <HeroPage
+    eyebrow="Landscaping & lawn care"
+    heading="Reclaim your weekends. Keep the garden."
+    lede="Mowing, weeding, pruning and cleanups handled by one local crew on a schedule you never have to think about — with photos after every visit."
+    trail={[{ name: 'Landscaping', path: '/service/landscaping' }]}
+  />
+
+  <section class="section bg-white">
+    <div class="container-site grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow">Hands-free property care</p>
+        <h2 class="h2 mt-2">A yard that looks tended, because it is</h2>
+        <p class="mt-4 leading-relaxed">
+          Weekends should be for family, not for weeding. Our crews take over the
+          continuous work a North Shore garden demands — mowing, edging, pruning,
+          seasonal cleanups — and keep it at the standard you would hold yourself to,
+          week after week.
+        </p>
+        <p class="mt-4 leading-relaxed">
+          You stay in the loop without doing the chasing: a heads-up before every
+          visit, before-and-after photos when we are done, and flat-rate automatic
+          billing so there is never an invoice to hunt down.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/quote/landscaping" class="btn-primary">Get a Landscaping Quote</a>
+        </div>
+      </div>
+      <div class="grid gap-4">
+        <Image
+          src={gardenPhoto}
+          alt="Manicured lawn and paver pathway maintained by Maintenance Masters"
+          width={960}
+          class="rounded-2xl object-cover shadow-card"
+          loading="eager"
+        />
+        <div class="grid grid-cols-2 gap-4">
+          <Image
+            src={hedgePhoto}
+            alt="Hedge trimming with clippings tarped for haul-away"
+            width={640}
+            class="aspect-[4/3] rounded-2xl object-cover shadow-card"
+            loading="lazy"
+          />
+          <Image
+            src={detailPhoto}
+            alt="Garden bed detail work"
+            width={640}
+            class="aspect-[4/3] rounded-2xl object-cover shadow-card"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-stone-50">
+    <div class="container-site">
+      <div class="max-w-2xl">
+        <p class="eyebrow">What's included</p>
+        <h2 class="h2 mt-2">Landscaping services</h2>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        {offerings.map((item) => (
+          <div class="card p-8">
+            <h3 class="font-display text-xl font-bold">{item.title}</h3>
+            <p class="mt-3 text-[15px] leading-relaxed">{item.body}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-8 text-[15px]">
+        Need concrete or glass done too? See
+        <a href="/service/pressure-washing" class="font-semibold text-brand-600 hover:underline">pressure washing</a>
+        and
+        <a href="/service/window-washing" class="font-semibold text-brand-600 hover:underline">window washing</a> —
+        one crew can handle the whole property.
+      </p>
+    </div>
+  </section>
+
+  <FaqAccordion faqs={faqs} />
+  <CtaBand
+    heading="Ready for a hands-free yard?"
+    body="Tell us about your property and we'll put together a complimentary landscaping quote."
+  />
+  <ServiceSchema
+    name="Landscaping & Lawn Care"
+    description="Lawn mowing contracts, garden maintenance, hedge trimming and yard cleanups for homes, strata and commercial properties in North Vancouver and across the North Shore."
+  />
+</Base>

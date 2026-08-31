@@ -1,0 +1,48 @@
+---
+/**
+ * Sticky call / email / quote bar, mobile only.
+ *
+ * On phones the header collapses to a hamburger, so every way of reaching us
+ * would be hidden behind a tap. The layout rules are load-bearing at 320px
+ * (see northshoresnow.com's identical bar, measured there): own px-3 rather
+ * than container-site's px-6, phone number only from 420px up, safe-area
+ * insets on all three sides.
+ */
+import { SITE } from '../lib/site'
+---
+
+<div
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink-950/95 backdrop-blur-md lg:hidden"
+  style="padding-bottom: env(safe-area-inset-bottom); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right)"
+>
+  <div class="flex items-center gap-2 px-3 py-3">
+    <a
+      href={SITE.phoneHref}
+      class="btn-primary flex-1 !px-2 !py-3 text-center text-xs whitespace-nowrap"
+    >
+      Call <span class="hidden min-[420px]:inline">{SITE.phone}</span>
+    </a>
+    <a
+      href={`mailto:${SITE.email}`}
+      class="btn-ghost-dark flex-1 !px-2 !py-3 text-center text-xs whitespace-nowrap"
+      aria-label={`Email ${SITE.email}`}
+    >
+      Email
+    </a>
+    <a
+      href="/contact#quote"
+      class="btn-ghost-dark flex-[1.6] !px-2 !py-3 text-center text-xs whitespace-nowrap"
+    >
+      Get a Quote
+    </a>
+  </div>
+</div>
+
+{/* Spacer so the bar never covers the last of the footer; grows by the
+    safe-area inset on phones with a home indicator. */}
+<div
+  class="lg:hidden"
+  style="height: calc(68px + env(safe-area-inset-bottom))"
+  aria-hidden="true"
+>
+</div>

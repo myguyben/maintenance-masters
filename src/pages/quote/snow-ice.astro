@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro'
+import HeroPage from '../../components/HeroPage.astro'
+import { WINTER } from '../../lib/site'
+---
+
+<Base
+  title="Winter Quote | North Shore Snow"
+  description="Snow and ice quotes are handled by our dedicated winter company, North Shore Snow — satellite-measured quotes for driveways, parking lots and strata."
+>
+  <HeroPage
+    eyebrow="Snow & ice"
+    heading="Winter quotes live at North Shore Snow"
+    lede="Snow clearing and de-icing run under our dedicated winter company. Their quote form measures your property from satellite imagery and prices the actual serviceable area."
+    trail={[
+      { name: 'Snow & Ice', path: '/service/snow-ice' },
+      { name: 'Quote', path: '/quote/snow-ice' },
+    ]}
+    ctaHref={WINTER.quoteUrl}
+    ctaLabel="Get a Winter Quote at North Shore Snow"
+  />
+  <section class="section bg-white">
+    <div class="container-site max-w-3xl">
+      <p class="text-lg leading-relaxed">
+        You'll be quoting with the same family — {WINTER.name} is our winter
+        operation, built to do nothing but snow and ice from October to April:
+        automatic storm dispatch, plowing, salting and proactive de-icing, with
+        GPS-logged and photo-verified visits.
+      </p>
+      <div class="mt-8">
+        <a href={WINTER.quoteUrl} class="btn-primary" rel="noopener">Continue to northshoresnow.com →</a>
+      </div>
+    </div>
+  </section>
+</Base>
